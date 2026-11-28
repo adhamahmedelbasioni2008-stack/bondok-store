@@ -41,8 +41,8 @@ function renderCart() {
   const items = cart.map((item) => `• ${item.name} — $${item.price}`).join("\n");
   const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
   const message = `مرحبًا Bondok، أريد طلب المنتجات التالية:\n\n${items}\n\nالإجمالي: $${subtotal}`;
-  checkoutLink.href = `https://wa.me/201096836038?text=${encodeURIComponent(message)}`;
-  checkoutLink.target = "_blank";
+  checkoutLink.href = `https://api.whatsapp.com/send?phone=201096836038&text=${encodeURIComponent(message)}`;
+  checkoutLink.removeAttribute("target");
   checkoutLink.rel = "noopener";
 }
 
