@@ -419,6 +419,9 @@ footer p {
 .checkout {
   width: 100%;
   height: 52px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
   border: 0;
   background: var(--ink);
   color: #fff;

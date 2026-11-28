@@ -21,10 +21,13 @@ function closeCart() {
 function renderCart() {
   cartCount.textContent = cart.length;
   cartSubtotal.textContent = `$${cart.reduce((sum, item) => sum + item.price, 0)}`;
+  const checkoutLink = document.getElementById("checkoutLink");
 
   if (!cart.length) {
     cartItems.innerHTML = '<p class="empty-cart">Your bag is empty.</p>';
     cartFooter.hidden = true;
+    checkoutLink.href = "#";
+    checkoutLink.removeAttribute("target");
     return;
   }
 
@@ -35,6 +38,12 @@ function renderCart() {
     </div>`
   ).join("");
   cartFooter.hidden = false;
+  const items = cart.map((item) => `• ${item.name} — $${item.price}`).join("\n");
+  const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+  const message = `مرحبًا Bondok، أريد طلب المنتجات التالية:\n\n${items}\n\nالإجمالي: $${subtotal}`;
+  checkoutLink.href = `https://wa.me/201096836038?text=${encodeURIComponent(message)}`;
+  checkoutLink.target = "_blank";
+  checkoutLink.rel = "noopener";
 }
 
 document.querySelectorAll(".quick-add").forEach((button) => {
@@ -44,15 +53,6 @@ document.querySelectorAll(".quick-add").forEach((button) => {
       price: Number(button.dataset.price)
     });
 
-    document.querySelector(".checkout").addEventListener("click", () => {
-      if (!cart.length) return;
-
-      const items = cart.map((item) => `• ${item.name} — $${item.price}`).join("\n");
-      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-      const message = `مرحبًا Bondok، أريد طلب المنتجات التالية:\n\n${items}\n\nالإجمالي: $${subtotal}`;
-
-      window.location.href = `https://wa.me/201096836038?text=${encodeURIComponent(message)}`;
-    });
     renderCart();
     openCart();
   });
