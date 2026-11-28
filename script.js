@@ -51,7 +51,7 @@ document.querySelectorAll(".quick-add").forEach((button) => {
       const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
       const message = `مرحبًا Bondok، أريد طلب المنتجات التالية:\n\n${items}\n\nالإجمالي: $${subtotal}`;
 
-      window.open(`https://wa.me/201096836038?text=${encodeURIComponent(message)}`, "_blank");
+      window.location.href = `https://wa.me/201096836038?text=${encodeURIComponent(message)}`;
     });
     renderCart();
     openCart();
