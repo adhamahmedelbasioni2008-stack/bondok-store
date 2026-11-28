@@ -43,6 +43,16 @@ document.querySelectorAll(".quick-add").forEach((button) => {
       name: button.dataset.name,
       price: Number(button.dataset.price)
     });
+
+    document.querySelector(".checkout").addEventListener("click", () => {
+      if (!cart.length) return;
+
+      const items = cart.map((item) => `• ${item.name} — $${item.price}`).join("\n");
+      const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+      const message = `مرحبًا Bondok، أريد طلب المنتجات التالية:\n\n${items}\n\nالإجمالي: $${subtotal}`;
+
+      window.open(`https://wa.me/201096836038?text=${encodeURIComponent(message)}`, "_blank");
+    });
     renderCart();
     openCart();
   });
